@@ -1,0 +1,136 @@
+// This is the full deploy-ready React website for Lake Victoria Community Conservancy
+// Single-file structure for simplicity. To use, place in a React project created via `create-react-app` or Vite.
+
+import React from 'react';
+import { MapContainer, TileLayer, Marker, Popup } from 'react-leaflet';
+import 'leaflet/dist/leaflet.css';
+
+const LAMADI_COORDS = [-2.0725, 32.9078];
+
+const services = [
+  { id: 'watershed', title: 'Watershed & Riparian Restoration', description: 'Establish riparian buffers, native tree planting, and sediment-trapping structures to reduce runoff into Lake Victoria.', icon: '🌿' },
+  { id: 'fisheries', title: 'Sustainable Fisheries & Monitoring', description: 'Community-led fisheries co-management, catch monitoring and gear regulation pilots to support sustainable livelihoods.', icon: '🐟' },
+  { id: 'wetland', title: 'Wetland Rehabilitation', description: 'Small wetland restoration, re-vegetation and hydrological improvement to improve water quality and habitat.', icon: '💧' },
+  { id: 'agri', title: 'Climate-smart Agriculture', description: 'Farmer field schools, micro-irrigation and soil conservation practices to reduce erosion and increase resilience.', icon: '🌾' },
+  { id: 'sanitation', title: 'Sanitation & Pollution Control', description: 'Community sanitation pilots, fecal-sludge management and waste-reduction campaigns to prevent eutrophication.', icon: '🚰' },
+  { id: 'education', title: 'Community Education & Youth Programs', description: 'Environmental education, youth-led conservation clubs and eco-tourism awareness to build long-term stewardship.', icon: '📚' }
+];
+
+const projects = [
+  { id: 1, title: 'Lamadi Riparian Pilot (2025)', timeframe: '6 months', summary: 'Pilot to establish 2 km of riparian buffer, plant native trees and measure turbidity improvements.' },
+  { id: 2, title: 'Community Fisheries Monitoring', timeframe: '12 months', summary: 'Co-managed monitoring of catch per unit effort and juvenile catch, backed by community bylaws.' },
+  { id: 3, title: 'Wetland Micro-Restoration', timeframe: '9 months', summary: 'Sediment traps and re-vegetation upstream of Lamadi to reduce sediment load to the lake.' }
+];
+
+function Header() {
+  return (
+    <header className="bg-gradient-to-r from-blue-600 to-green-600 text-white p-4 flex justify-between items-center">
+      <h1 className="text-lg font-bold">Lake Victoria Community Conservancy</h1>
+      <nav className="space-x-4">
+        <a href="#services">Services</a>
+        <a href="#projects">Projects</a>
+        <a href="#data">Data</a>
+        <a href="#getinvolved">Get Involved</a>
+        <a href="#contact" className="bg-white text-green-700 px-2 py-1 rounded">Contact</a>
+      </nav>
+    </header>
+  );
+}
+
+function Hero() {
+  return (
+    <section className="bg-white py-8 px-4 md:flex md:justify-between md:items-center">
+      <div>
+        <h2 className="text-3xl font-bold mb-4">Protecting Lake Victoria Shoreline & Community Livelihoods</h2>
+        <p className="mb-4">Community-led conservation initiatives in Lamadi, Busega District, Simiyu Region, Tanzania.</p>
+        <div className="space-x-2">
+          <a href="#projects" className="bg-green-600 text-white px-3 py-2 rounded">Explore Projects</a>
+          <a href="#getinvolved" className="border border-green-600 px-3 py-2 rounded text-green-600">Get Involved</a>
+        </div>
+      </div>
+      <div className="mt-4 md:mt-0 md:w-1/2 rounded overflow-hidden shadow">
+        <MapContainer center={LAMADI_COORDS} zoom={12} scrollWheelZoom={false} style={{ height: 300 }}>
+          <TileLayer url="https://{s}.tile.openstreetmap.org/{z}/{x}/{y}.png" attribution='&copy; OpenStreetMap contributors'/>
+          <Marker position={LAMADI_COORDS}>
+            <Popup>Lamadi – Community & Conservation Activities</Popup>
+          </Marker>
+        </MapContainer>
+      </div>
+    </section>
+  );
+}
+
+function ServicesSection() {
+  return (
+    <section id="services" className="bg-gray-50 py-8 px-4">
+      <h3 className="text-2xl font-semibold mb-4">Our Services</h3>
+      <div className="grid md:grid-cols-3 gap-4">
+        {services.map(s => (
+          <div key={s.id} className="bg-white p-4 rounded shadow">
+            <div className="text-2xl">{s.icon}</div>
+            <h4 className="font-semibold mt-2">{s.title}</h4>
+            <p className="text-gray-600 mt-1">{s.description}</p>
+          </div>
+        ))}
+      </div>
+    </section>
+  );
+}
+
+function ProjectsSection() {
+  return (
+    <section id="projects" className="py-8 px-4">
+      <h3 className="text-2xl font-semibold mb-4">Projects</h3>
+      <div className="space-y-2">
+        {projects.map(p => (
+          <div key={p.id} className="bg-white p-3 rounded shadow flex justify-between">
+            <div>
+              <h4 className="font-semibold">{p.title}</h4>
+              <p className="text-gray-600 text-sm">{p.summary}</p>
+            </div>
+            <div className="text-sm text-gray-500">{p.timeframe}</div>
+          </div>
+        ))}
+      </div>
+    </section>
+  );
+}
+
+function GetInvolved() {
+  return (
+    <section id="getinvolved" className="bg-gray-50 py-8 px-4">
+      <h3 className="text-2xl font-semibold mb-4">Get Involved</h3>
+      <p className="mb-2">Volunteer, support projects, or donate to help our conservation efforts.</p>
+      <ul className="list-disc list-inside mb-2">
+        <li>Tree planting & habitat restoration</li>
+        <li>Community education & youth programs</li>
+        <li>Support fisheries & wetlands monitoring</li>
+      </ul>
+      <a href="#contact" className="bg-green-600 text-white px-3 py-2 rounded">Contact Us</a>
+    </section>
+  );
+}
+
+function Contact() {
+  return (
+    <footer id="contact" className="bg-white py-8 px-4 border-t">
+      <h4 className="font-semibold text-lg mb-2">Contact</h4>
+      <p>Email: mpmwitajr76@gmail.com</p>
+      <p>Phone: +255 747 627 734</p>
+      <p>Location: Lamadi, Busega, Simiyu, Tanzania</p>
+    </footer>
+  );
+}
+
+export default function App() {
+  return (
+    <div className="font-sans text-gray-900">
+      <Header />
+      <Hero />
+      <ServicesSection />
+      <ProjectsSection />
+      <GetInvolved />
+      <Contact />
+    </div>
+  );
+}
